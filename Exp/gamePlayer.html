@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animal Quiz Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="game-player-page">
+
+    <header class="player-header">
+        <a href="quizLibrary.html" class="back-button">
+            ← Back to Quizzes
+        </a>
+
+        <h1 id="gameTitle">Animal Quiz</h1>
+    </header>
+
+    <main class="player-container">
+        <div class="player-box">
+            <iframe
+                id="scratchGame"
+                title="Scratch Animal Quiz"
+                allowfullscreen>
+            </iframe>
+        </div>
+    </main>
+
+    <script>
+        // Read the Scratch project ID from the URL
+        const params = new URLSearchParams(window.location.search);
+
+        const gameId = params.get("game");
+        const gameTitle = params.get("title");
+
+        // Only allow numeric Scratch project IDs
+        if (gameId && /^\d+$/.test(gameId)) {
+            document.getElementById("scratchGame").src =
+                "https://scratch.mit.edu/projects/" +
+                gameId + "/embed";
+        } else {
+            document.getElementById("gameTitle").textContent =
+                "Quiz not found";
+        }
+
+        if (gameTitle && gameId && /^\d+$/.test(gameId)) {
+            document.getElementById("gameTitle").textContent =
+                gameTitle;
+        }
+    </script>
+
+</body>
+</html>
