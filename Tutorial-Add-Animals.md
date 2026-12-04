@@ -60,29 +60,40 @@ This quiz was made using scratch. All of the core mechanics of the game are all 
 
 ## Step 4: Updating the Website <br>
 ---
-- The way that the vet students access this game is through a website we made (through an html file). The scratch projects are embedded into html through an iframe tag. If that sounds like a lot, don't worry, its just a lot of copying and pasting.
-- Go to this github [Repo](https://github.com/SICTCCS/AnimalQuiz), this is where the website is being hosted.
-- Click the green "Code" button then you should have the option to copy the HTTPS URL.
-- Copy it and clone the repo in your desired path in command line. Then open the folder in an IED (VS Code, Replit, etc.)
+- Go to this GitHub [Repo](https://github.com/SICTCCS/AnimalQuiz), this is where the website is being hosted.
+- Click the green "Code" button and copy the HTTPS URL.
+- Clone the repo if you do not already have it, then open the folder in VS Code.
 ![ ](ImagesforMarkdown/codeimg.png)
 
-- These should be the files you are seeing.
-- There should be a file for your animal, it may sound weird but the only updated files are the cow.html and index.html so for you animal, delete everything in that file.
-- Go to cow.html and press (ctrl + a) and copy and paste it into your animal's file. This is the updated template.
-- Now that you copied the code over to your file, you will see a "iframe" tag.
+- Open `quizLibrary.js` and find the `quizzes` array at the top of the file.
+- Find the category your new quiz belongs to and copy one of the existing entries. For example:
+  ```javascript
+  { name: "Cow Anatomy", animal: "cow", category: "external", id: "885605066", icon: "🐄" },
   ```
-  <iframe src="https://scratch.mit.edu/projects/embed/885605066/" allowtransparency="true" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+- Paste the entry into the same array and change the following values to match your new quiz:
+  - `name`: The name displayed on the quiz card.
+  - `animal`: The animal used for filtering and card colors.
+  - `category`: The category the quiz belongs to.
+  - `id`: The number in the completed Scratch project's URL (not the entire link).
+  - `icon`: The emoji displayed on the card.
+- Use one of these existing animal values: `cat`, `cow`, `dog`, `goat`, `horse`, `pig`, `sheep`, `bird`, or `general`.
+- Use one of these category values:
+  - `external` - External Anatomy
+  - `body` - Body Systems
+  - `directional` - Directional Terms
+  - `cells` - Cells
+- Make sure each entry is separated by a comma and is inside the square brackets of the array.
+- The website automatically creates the quiz card and loads the game in `gamePlayer.html`. You do not need to create a new HTML file or change an iframe manually.
+- If you are adding an entirely new animal type, also add an option to the animal filter in `quizLibrary.html` and a matching card color in `style.css`. For example, for a rabbit:
+  ```html
+  <option value="rabbit">Rabbit</option>
   ```
-- Remove the link from inside the iframe, and replace it with the link from your new animal. (Tip: In your link, put the word "embed" after projects, your link will not work otherwise. Look at the image above for reference.)
-- In each of the files, uncomment your animal's file name from the class "nav", this way it will show up on the navagation bar when you view the website.
+  ```css
+  .quiz-library .rabbit-card {
+      background: #ffe0ba;
+  }
   ```
-  <li>
-  <a href="YourAnimal.html">YourAnimal</a>
-  </li>
-  ```
-- Open the index.html file in chrome to view the website.
-![ ](ImagesforMarkdown/cow.png)
-- This is what your animal's webpage should look like when its done.
+- Save your changes and open `index.html` in your browser. Click Start to open the quiz library.
+- Make sure your new quiz appears, the search and filters work, and clicking the card opens the correct game.
+- Show your changes to Mr. Bander so he can review them before you add them to the repo.
 - Thats all you need to do with the website code!
-- Show your new html files to Mr. Bander and he will review it before you add them to the repo.
-- If you have any questions, ask Bander or contact me through my [Website](https://andrewscheller2006.github.io/Portfolio/contact.html).
